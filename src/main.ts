@@ -79,7 +79,7 @@ bindSegments(
             </li>`).join('')}
         </ul>
       </div>
-      <p class="chart-note">В выбранном месяце на одну горячую заявку приходилось примерно ${decimal.format(current.warm / current.hot)} тёплых контактов.</p>`;
+      <p class="chart-note">Соотношение тёплых контактов к горячим заявкам за выбранный месяц — ${decimal.format(current.warm / current.hot)} к 1.</p>`;
   },
 );
 
@@ -99,12 +99,15 @@ bindSegments(
   },
 );
 
+find('[data-shift-assumptions]').textContent =
+  `Обычный день требует ${demandHours} полезных часов. Один менеджер даёт около ${hoursPerShift} часов за смену.`;
 find('[data-staffing]').innerHTML = `
   <div><dt>График 5/2</dt><dd>${baseStaff} чел.</dd></div>
   <div><dt>График 5/2 с резервом</dt><dd>${reserveStaff} чел.</dd></div>
   <div><dt>При 6 сменах на человека в неделю</dt><dd>${alternativeStaff} чел.</dd></div>`;
 find('[data-method]').innerHTML = `
-  <p>Дневной спрос — ${demandHours} полезных часов, одна смена даёт ${hoursPerShift}. Округляем ${decimal.format(demandHours / hoursPerShift)} до ${requiredInShift} менеджеров в день. За ${daysOpen} дней это ${weeklySlots} смен.</p>
+  <p>Делим ${demandHours} на ${hoursPerShift} и округляем ${decimal.format(demandHours / hoursPerShift)} вверх до ${requiredInShift} менеджеров в день. За ${daysOpen} дней это ${weeklySlots} смен.</p>
+  <p>${hoursPerShift} полезных часов за смену — допущение для своей команды. У подрядчика зафиксировано 6,2 часа активности на менеджера в день.</p>
   <p>На 5/2 делим ${weeklySlots} на ${regularShifts} и округляем вверх до ${baseStaff}. Если из-за отпусков и болезней недоступны ${percent.format(unavailableShare)} смен (допущение), одна штатная единица покрывает в среднем ${(regularShifts * (1 - unavailableShare)).toLocaleString('ru-RU')} смены. С округлением получаем ${reserveStaff} человек.</p>
   <p>При ${alternativeShifts} сменах расчёт по часам даёт ${alternativeHourlyMinimum} человек, но для ${requiredInShift} полных смен ежедневно нужны ${alternativeStaff}: ${weeklySlots} ÷ ${alternativeShifts} с округлением вверх. Пики вебинаров в модель обычного дня не входят.</p>`;
 
