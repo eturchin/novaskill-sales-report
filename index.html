@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Интерактивный отчёт NovaSkill о переходе на собственный отдел продаж.">
-    <meta name="theme-color" content="#f5f6fa">
+    <meta name="theme-color" content="#f2f1e8">
     <link rel="icon" href="data:,">
     <title>NovaSkill — свой отдел продаж</title>
-    <script type="module" crossorigin src="./assets/index-B6pbkm-S.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CwAMObIE.css">
+    <script type="module" crossorigin src="./assets/index-7SWVxjXJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ca94MdKt.css">
   </head>
   <body>
     <a class="skip" href="#main">К отчёту</a>
     <header class="masthead">
       <div class="wrap topbar">
-        <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>NovaSkill</a>
+        <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span>NovaSkill</a>
         <nav aria-label="Разделы отчёта">
           <a href="#demand">Динамика</a>
           <a href="#funnel">Воронка</a>
@@ -26,11 +26,19 @@
     <main id="main" class="wrap">
       <section id="top" class="hero" aria-labelledby="headline">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot"></span> Решение о переходе</p>
-          <h1 id="headline">Запустить свой<br>отдел продаж</h1>
+          <p class="eyebrow"><span class="live-dot"></span> Операционный отчёт</p>
+          <h1 id="headline">Запустить свой отдел продаж</h1>
           <p class="hero-lede">Начать с горячих заявок вечером. На пиках вебинаров оставить подрядчика на подстраховке.</p>
           <a class="button" href="#recommendation">Показать рекомендацию <span aria-hidden="true">↓</span></a>
         </div>
+        <figure class="shift-display" aria-labelledby="shift-caption">
+          <div class="shift-display-head"><figcaption id="shift-caption">Вечернее окно</figcaption><span>18:30–22:30</span></div>
+          <p class="shift-reading"><strong>64<span>%</span></strong><span>контактов за<br>четыре часа</span></p>
+          <div class="shift-dial" aria-hidden="true">
+            <div class="shift-window"></div>
+          </div>
+          <div class="shift-hours" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </figure>
         <div class="hero-staff" aria-label="Расчёт команды" data-hero-staff></div>
       </section>
 
@@ -131,7 +139,7 @@
             </div>
             <input id="managers" type="range" min="4" max="12" value="7" list="manager-ticks" aria-describedby="range-help">
             <datalist id="manager-ticks"><option value="4"></option><option value="7"></option><option value="12"></option></datalist>
-            <div class="slider-scale" id="range-help"><span>4</span><span>12</span></div>
+            <div class="slider-scale" id="range-help"><span>4</span><span>12</span><span class="slider-target" data-slider-target></span></div>
             <div class="simulation-outcome" aria-live="polite" aria-atomic="true" data-outcome></div>
           </div>
           <div class="panel staffing">
