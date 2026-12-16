@@ -16,13 +16,12 @@ const decimal = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 0 });
 
 find('[data-hero-staff]').innerHTML = `
-  <h2>Команда для обычного потока</h2>
+  <h2>Штат для обычного потока <small>${daysOpen} дней в неделю</small></h2>
   <dl>
     <div><dt>в ежедневной смене</dt><dd>${requiredInShift}</dd></div>
     <div><dt>в штате на 5/2</dt><dd>${baseStaff}</dd></div>
     <div><dt>в штате с резервом</dt><dd>${reserveStaff}</dd></div>
-  </dl>
-  <p>Покрытие 7 дней в неделю</p>`;
+  </dl>`;
 
 function bindSegments<Value extends string>(
   container: HTMLElement,
@@ -112,6 +111,11 @@ find('[data-method]').innerHTML = `
 const slider = find<HTMLInputElement>('#managers');
 const managers = find('[data-managers]');
 const outcome = find('[data-outcome]');
+const sliderTarget = find('[data-slider-target]');
+const sliderMin = Number(slider.min);
+const sliderMax = Number(slider.max);
+sliderTarget.style.setProperty('--target', `${(requiredInShift - sliderMin) / (sliderMax - sliderMin) * 100}%`);
+sliderTarget.textContent = `${requiredInShift} · минимум`;
 const statusNames = { shortage: 'Дефицит', balance: 'Баланс', reserve: 'Резерв' };
 
 function renderShift() {
@@ -122,7 +126,7 @@ function renderShift() {
     : `Запас ${scenario.difference} ч сверх дневной нормы`;
 
   managers.textContent = String(count);
-  const progress = (count - Number(slider.min)) / (Number(slider.max) - Number(slider.min));
+  const progress = (count - sliderMin) / (sliderMax - sliderMin);
   slider.style.setProperty('--progress', `${progress * 100}%`);
   outcome.dataset.status = scenario.status;
   outcome.innerHTML = `
